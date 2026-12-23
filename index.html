@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewForge — Interview Prep Studio | Practice karo, confidently bolo</title>
+<meta name="description" content="InterviewForge: 36 interview questions across JavaScript, Python, SQL, Web and HR — timed practice, model answer points, mock interviews, mastery tracking. Free, private, in your browser.">
+<meta property="og:title" content="InterviewForge — Interview Prep Studio">
+<meta property="og:description" content="Practice karo, confidently bolo. Timed questions, model points, 10-question mocks and mastery tracking — 100% in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e7c5b'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff8ec' font-family='Georgia,serif' font-weight='bold'%3EIF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="InterviewForge home"><span class="brand-mark" aria-hidden="true">IF</span><span>Interview<strong>Forge</strong></span></a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#practice">Practice</a><a href="#mock">Mock</a><a href="#bank">Question Bank</a><a href="#add">Add Your Own</a>
+  </nav>
+  <span class="privacy-pill">🔒 Private · browser only</span>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">🎯 INTERVIEW PREP STUDIO</p>
+      <h1>Practice karo,<br><em>confidently bolo.</em></h1>
+      <p class="lede">Real interview questions for web &amp; software roles — answer out loud against the clock, check the model points, rate yourself honestly, and watch weak topics turn strong.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#practice">▶ Start practising</a>
+        <button class="btn btn-ghost" id="dailyBtn" type="button">⭐ Aaj ka question</button>
+      </div>
+      <p class="hero-note">No login. No uploads. Your progress stays in this browser.</p>
+    </div>
+    <div class="hero-panel" aria-label="Your progress summary">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Mastery progress ring">
+          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="ring-centre"><b id="ringPct">0%</b><span>mastered</span></div>
+      </div>
+      <div class="hero-stats">
+        <div><b data-count id="statTotal">36</b><span>questions</span></div>
+        <div><b data-count id="statMastered">0</b><span>strong 💪</span></div>
+        <div><b data-count id="statPracticed">0</b><span>practised</span></div>
+        <div><b data-count id="statToday">0</b><span>aaj ke answers</span></div>
+      </div>
+      <div class="mastery-bar" role="progressbar" aria-label="Questions mastered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="masteryBar"><i id="masteryFill"></i></div>
+      <p class="hero-panel-note" id="weakNote">Rate a few answers and your weakest topic will show up here.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="practice" aria-labelledby="practiceTitle">
+    <div class="panel-head">
+      <div><p class="eyebrow">⏱️ TIMED PRACTICE</p><h2 id="practiceTitle">Ek question, zor se bolo</h2></div>
+      <div class="timer" aria-live="polite"><span id="timerText">02:00</span><small>answer time</small></div>
+    </div>
+
+    <div class="chips" id="catChips" role="group" aria-label="Filter by category"></div>
+    <div class="filter-row">
+      <label>Difficulty
+        <select id="diffSelect" aria-label="Difficulty">
+          <option value="all">All levels</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option>
+        </select>
+      </label>
+      <label class="grow">Search
+        <input id="searchInput" type="search" placeholder="e.g. closure, JOIN, tell me about…" aria-label="Search questions">
+      </label>
+      <label class="check"><input type="checkbox" id="weakOnly"> Sirf weak wale</label>
+    </div>
+    <p class="showing" id="showing" aria-live="polite"></p>
+
+    <article class="qcard" id="qcard">
+      <div class="qmeta"><span class="tag" id="qCat">JavaScript</span><span class="tag tag-soft" id="qDiff">Medium</span><span class="tag tag-soft" id="qStatus">New</span><span class="qpos" id="qPos"></span></div>
+      <h3 id="qText"></h3>
+      <p class="qhint" id="qHint"></p>
+      <div class="answer" id="answerBox" hidden>
+        <h4>✅ Model answer — ye points cover karo</h4>
+        <ul id="answerPoints"></ul>
+        <p class="tip" id="answerTip"></p>
+      </div>
+      <div class="qactions">
+        <button class="btn btn-primary" id="timerBtn" type="button">▶ Timer shuru</button>
+        <button class="btn btn-ghost" id="revealBtn" type="button">👀 Model points dekho</button>
+        <button class="btn btn-ghost" id="shuffleBtn" type="button">🔀 Shuffle</button>
+      </div>
+      <div class="rate-row" aria-label="Rate your answer">
+        <span>Kaisa gaya?</span>
+        <button class="rate rate-again" data-rate="again" type="button">↻ Phir se<small>weak</small></button>
+        <button class="rate rate-good" data-rate="good" type="button">👍 Theek tha<small>getting there</small></button>
+        <button class="rate rate-strong" data-rate="strong" type="button">💪 Strong<small>mastered</small></button>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-small" id="prevBtn" type="button">← Pichla</button>
+        <button class="btn btn-small" id="nextBtn" type="button">Agla →</button>
+      </div>
+    </article>
+    <div class="empty" id="practiceEmpty" hidden>
+      <p>🕳️ Is filter mein koi question nahi mila.</p>
+      <button class="btn btn-ghost" id="clearFilters" type="button">Filters saaf karo</button>
+    </div>
+  </section>
+
+  <section class="panel panel-dark" id="mock" aria-labelledby="mockTitle">
+    <div class="panel-head">
+      <div><p class="eyebrow eyebrow-light">🎤 MOCK INTERVIEW</p><h2 id="mockTitle">10 questions. Ek sitting.</h2></div>
+      <span class="mock-clock" id="mockClock">--:--</span>
+    </div>
+    <p class="mock-copy">Bilkul asli interview jaisa: 10 random questions, har answer ke baad khud ko rate karo. End mein score aur weak topics milenge.</p>
+    <div class="mock-progress" role="progressbar" aria-label="Mock progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="mockBar"><i id="mockFill"></i></div>
+    <div id="mockBody">
+      <button class="btn btn-amber" id="mockStart" type="button">🎤 Mock shuru karo</button>
+      <p class="mock-note" id="mockBest"></p>
+    </div>
+  </section>
+
+  <section class="panel" id="bank" aria-labelledby="bankTitle">
+    <div class="panel-head">
+      <div><p class="eyebrow">🗂️ QUESTION BANK</p><h2 id="bankTitle">Saare questions, ek nazar mein</h2></div>
+      <button class="btn btn-ghost" id="copySummary" type="button">📋 Summary copy karo</button>
+    </div>
+    <div class="cat-bars" id="catBars" aria-label="Mastery by category"></div>
+    <div class="bank-grid" id="bankGrid"></div>
+  </section>
+
+  <section class="panel" id="add" aria-labelledby="addTitle">
+    <div class="panel-head"><div><p class="eyebrow">➕ APNA QUESTION</p><h2 id="addTitle">Jo interview mein poocha gaya, woh add karo</h2></div></div>
+    <form id="addForm" class="add-form">
+      <label class="grow">Question *
+        <input id="addQ" required maxlength="220" placeholder="e.g. What is the difference between == and === ?">
+      </label>
+      <label>Category
+        <select id="addCat"><option>JavaScript</option><option>Python</option><option>SQL</option><option>Web</option><option>HR</option><option>Custom</option></select>
+      </label>
+      <label>Difficulty
+        <select id="addDiff"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+      </label>
+      <label class="full">Model points (comma se alag karo)
+        <input id="addPoints" maxlength="400" placeholder="Point one, point two, ek example">
+      </label>
+      <button class="btn btn-primary" type="submit">➕ Bank mein add karo</button>
+      <p class="form-msg" id="addMsg" aria-live="polite"></p>
+    </form>
+    <div class="danger-row">
+      <button class="btn btn-small btn-danger" id="resetBtn" type="button">Progress reset karo</button>
+      <span id="resetHint"></span>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>InterviewForge</strong> — practice karo, confidently bolo. Questions are a curated starter bank; model points are guidance, not scripts. Progress lives only in your browser (localStorage).</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="script.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="gsap-enhance.js"></script>
+</body>
+</html>
