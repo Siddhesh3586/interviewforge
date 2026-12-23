@@ -160,7 +160,7 @@ $("shuffleBtn").addEventListener("click",()=>{
 function step(d){const i=filtered.indexOf(current());const n=(i+d+filtered.length)%filtered.length;currentId=filtered[n].id;renderQuestion();}
 $("nextBtn").addEventListener("click",()=>step(1));
 $("prevBtn").addEventListener("click",()=>step(-1));
-document.querySelectorAll(".rate").forEach(btn=>btn.addEventListener("click",()=>{
+document.querySelectorAll("#qcard .rate").forEach(btn=>btn.addEventListener("click",()=>{
   const item=current();if(!item)return;
   const level=btn.getAttribute("data-rate");
   rate(item.id,level);
@@ -214,18 +214,22 @@ function renderMock(){
     '<div class="mock-points" id="mockPoints" hidden><ul>'+item.points.map(p=>"<li>"+esc(p)+"</li>").join("")+"</ul></div>"+
     '<div class="qactions"><button class="btn btn-ghost" id="mockReveal" type="button">👀 Model points</button></div>'+
     '<div class="rate-row"><span>Kaisa gaya?</span>'+
-    '<button class="rate" data-mrate="again" type="button">↻ Phir se<small>weak</small></button>'+
-    '<button class="rate" data-mrate="good" type="button">👍 Theek tha<small>half point</small></button>'+
-    '<button class="rate" data-mrate="strong" type="button">💪 Strong<small>full point</small></button></div>';
+    '<button class="rate mock-rate" data-mrate="again" type="button">↻ Phir se<small>weak</small></button>'+
+    '<button class="rate mock-rate" data-mrate="good" type="button">👍 Theek tha<small>half point</small></button>'+
+    '<button class="rate mock-rate" data-mrate="strong" type="button">💪 Strong — agla<small>full point</small></button></div>';
   $("mockReveal").addEventListener("click",()=>{const b=$("mockPoints");b.hidden=!b.hidden;});
-  body.querySelectorAll("[data-mrate]").forEach(btn=>btn.addEventListener("click",()=>{
-    const level=btn.getAttribute("data-mrate");
-    rate(item.id,level);
-    mock.score+=level==="strong"?1:level==="good"?0.5:0;
-    if(level==="again"&&mock.weak.indexOf(item.cat)<0)mock.weak.push(item.cat);
-    mock.idx++;renderMock();renderBank();
-  }));
+  /* rating clicks handled by one delegated listener on #mockBody below */
 }
+$("mockBody").addEventListener("click",e=>{
+  const btn=e.target.closest?e.target.closest("[data-mrate]"):null;
+  if(!btn||!mock||mock.idx>=mock.list.length)return;
+  const item=mock.list[mock.idx];
+  const level=btn.getAttribute("data-mrate");
+  rate(item.id,level);
+  mock.score+=level==="strong"?1:level==="good"?0.5:0;
+  if(level==="again"&&mock.weak.indexOf(item.cat)<0)mock.weak.push(item.cat);
+  mock.idx++;renderMock();renderBank();
+});
 /* Add own */
 $("addForm").addEventListener("submit",e=>{
   e.preventDefault();
