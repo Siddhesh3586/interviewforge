@@ -127,7 +127,7 @@ function renderStats(){
     const p=byCat[c].total?Math.round(byCat[c].strong/byCat[c].total*100):0;
     return '<div class="cat-bar"><b><span>'+esc(c)+'</span><span>'+byCat[c].strong+"/"+byCat[c].total+'</span></b><div class="track"><i style="width:'+p+'%"></i></div></div>';
   }).join("");
-  $("mockBest").textContent=state.mockBest!=null?("🏆 Best mock score: "+state.mockBest+" / 10"):"Abhi tak koi mock nahi — pehla aaj hi kar lo!";
+  const mb=$("mockBest");if(mb)mb.textContent=state.mockBest!=null?("🏆 Best mock score: "+state.mockBest+" / 10"):"Abhi tak koi mock nahi — pehla aaj hi kar lo!";
 }
 function renderBank(){
   $("bankGrid").innerHTML=allQ().map(item=>{
