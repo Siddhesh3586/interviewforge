@@ -116,3 +116,144 @@ footer{color:var(--muted);text-align:center;padding:10px 20px 0;font-size:.92rem
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 section[id]{scroll-margin-top:84px}
+
+/* ============================================================
+   IDENTITY OVERRIDE — Batch 9: "Broadcast Interview Desk"
+   TV newsroom interview set: slate/graphite studio, signal-red
+   lower-third bars, white cue-card questions, teleprompter-dark
+   answer panel, condensed uppercase labels, square corners.
+   Serious broadcast desk — red / white / graphite only.
+   ============================================================ */
+:root{
+  --bd-bg:#23272e; --bd-panel:#2b3038; --bd-panel-2:#31363f;
+  --bd-tele:#14171b; --bd-line:#454c57; --bd-ink:#eef1f4;
+  --bd-muted:#aeb6c0; --bd-red:#d92027; --bd-red-d:#b3131a;
+  --bd-red-soft:#ffb3ab; --bd-card:#ffffff; --bd-card-ink:#171a1f;
+  --bd-card-muted:#525b66; --bd-cond:"Arial Narrow","Liberation Sans Narrow","Helvetica Neue Condensed",Arial,sans-serif;
+}
+html,body{overflow-x:clip}
+body{background:var(--bd-bg);color:var(--bd-ink)}
+::selection{background:var(--bd-red);color:#fff}
+/* studio backdrop: faint horizontal scanlines, no grain/blur */
+.grain{opacity:1;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px);background-size:auto}
+
+/* --- top bar: graphite desk edge with red signal line --- */
+.topbar{background:#1c1f24;backdrop-filter:none;border-bottom:3px solid var(--bd-red)}
+.brand{color:#fff;font-family:var(--bd-cond);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.brand strong{color:var(--bd-red-soft)}
+.brand-mark{background:var(--bd-red);color:#fff;font-family:var(--bd-cond);border-radius:3px;box-shadow:none;letter-spacing:.06em}
+.topnav a{color:var(--bd-muted);font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem}
+.topnav a:hover{color:#fff}
+.privacy-pill{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--bd-red-soft);border:1px solid var(--bd-red);border-radius:3px;font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.12em}
+.privacy-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bd-red);flex:none}
+
+/* --- lower-third eyebrow bars --- */
+.eyebrow{display:inline-block;width:fit-content;max-width:100%;background:var(--bd-red);color:#fff;font-family:var(--bd-cond);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;padding:4px 18px 4px 10px;margin:0 0 12px;border-radius:2px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.eyebrow-light{background:var(--bd-red);color:#fff}
+
+/* --- hero: broadcast headline, no serif --- */
+h1{font-family:var(--bd-cond);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;color:#fff}
+h1 em{color:#fff;font-style:normal;box-shadow:inset 0 -0.32em 0 var(--bd-red)}
+.lede{color:#c7ccd4}
+.hero-note{color:var(--bd-muted)}
+.btn{border-radius:3px;font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.1em;transition:transform .25s ease,background .2s,border-color .2s,color .2s}
+.btn-primary{background:var(--bd-red);color:#fff;box-shadow:none}
+.btn-primary:hover{background:var(--bd-red-d);transform:translateX(3px)}
+.btn-ghost{background:transparent;border-color:var(--bd-line);color:var(--bd-ink)}
+.btn-ghost:hover{border-color:#fff;transform:translateX(3px)}
+.btn-amber{background:var(--bd-red);color:#fff;box-shadow:none}
+.btn-amber:hover{background:var(--bd-red-d)}
+.btn-small{background:transparent;border-color:var(--bd-line);color:var(--bd-ink);border-radius:3px}
+.btn-danger{color:var(--bd-red-soft)}
+
+/* --- hero scoreboard panel --- */
+.hero-panel{background:var(--bd-panel);border:1px solid var(--bd-line);border-top:6px solid var(--bd-red);border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.ring-bg{stroke:#3d434d}
+.ring-fg{stroke:var(--bd-red);transition:stroke-dashoffset .9s ease}
+.ring-centre b{font-family:var(--bd-cond);color:#fff}
+.ring-centre span{color:var(--bd-muted);font-family:var(--bd-cond);letter-spacing:.18em}
+.hero-stats b{color:#fff;font-family:var(--bd-cond);font-size:1.5rem}
+.hero-stats span{color:var(--bd-muted);font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.1em}
+.mastery-bar{background:#3d434d;border-radius:2px}
+.mastery-bar i{background:var(--bd-red);border-radius:2px;transition:width .8s ease}
+.hero-panel-note{color:var(--bd-muted)}
+
+/* --- panels: studio desk blocks --- */
+.panel{background:var(--bd-panel);border:1px solid var(--bd-line);border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.3);color:var(--bd-ink)}
+.panel-head{border-bottom:2px solid var(--bd-line);padding-bottom:14px}
+h2{font-family:var(--bd-cond);font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.timer{background:var(--bd-tele);color:#fff;border-left:6px solid var(--bd-red);border-radius:3px}
+.timer span{font-family:var(--bd-cond);font-weight:700;letter-spacing:.06em}
+.timer small{font-family:var(--bd-cond);letter-spacing:.22em;color:var(--bd-red-soft);opacity:1}
+.timer.low{background:var(--bd-red)}
+.timer.low small{color:#fff}
+
+/* --- filters --- */
+.chip{border:1px solid var(--bd-line);background:#23272e;color:var(--bd-ink);border-radius:3px;font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.1em;transition:transform .2s ease,background .2s,border-color .2s}
+.chip:hover{transform:translateX(3px);border-color:#fff}
+.chip[aria-pressed="true"]{background:var(--bd-red);border-color:var(--bd-red);color:#fff}
+label{color:var(--bd-muted);font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem}
+input,select{border:1px solid var(--bd-line);border-radius:3px;background:#1e2228;color:#fff}
+input::placeholder{color:#7d8590}
+input:focus,select:focus{outline:2px solid var(--bd-red);border-color:var(--bd-red)}
+.check input{accent-color:var(--bd-red)}
+.showing{color:var(--bd-muted);font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.12em}
+
+/* --- question cue card: white card, red lower-third strip --- */
+.qcard{position:relative;overflow:hidden;border:none;border-radius:3px;background:var(--bd-card);color:var(--bd-card-ink);box-shadow:0 16px 36px rgba(0,0,0,.4);padding-bottom:calc(clamp(18px,3.5vw,30px) + 10px)}
+.qcard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--bd-red)}
+.tag{background:var(--bd-red);color:#fff;border-radius:2px;font-family:var(--bd-cond);letter-spacing:.14em;padding:4px 10px}
+.tag-soft{background:#e8ebee;color:#333a43}
+.qpos{color:var(--bd-card-muted);font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.12em}
+.qcard h3{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;color:var(--bd-card-ink)}
+.qhint{color:var(--bd-card-muted)}
+/* model answer = teleprompter-dark panel */
+.answer{background:var(--bd-tele);border:none;border-left:6px solid var(--bd-red);border-radius:3px;color:#f2f4f6;animation:none}
+.answer h4{font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.16em;color:#ff6b5e}
+.tip{color:#ffd9d4}
+.qcard .btn-ghost{background:#fff;border-color:#c9cfd6;color:var(--bd-card-ink)}
+.qcard .btn-ghost:hover{border-color:var(--bd-card-ink)}
+.qcard .btn-small{background:#fff;border-color:#c9cfd6;color:var(--bd-card-ink)}
+.rate-row{border-top:1px solid #dde1e6}
+.rate-row>span{font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.14em}
+.rate{border:1px solid #c9cfd6;background:#f4f5f7;color:var(--bd-card-ink);border-radius:3px;font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.08em;transition:transform .2s ease,border-color .2s,background .2s}
+.rate small{color:var(--bd-card-muted);text-transform:none;letter-spacing:0}
+.rate:hover{transform:translateX(3px)}
+.rate-again:hover{border-color:var(--bd-red);background:#fdecec}
+.rate-good:hover{border-color:#b97a08;background:#fdf3e0}
+.rate-strong:hover{border-color:#1c7c4d;background:#e9f5ee}
+.empty{color:var(--bd-muted)}
+
+/* --- mock: darkest teleprompter desk --- */
+.panel-dark{background:var(--bd-tele);color:#f2f4f6;border-color:#000;border-top:6px solid var(--bd-red)}
+.panel-dark .panel-head{border-bottom-color:#333a43}
+.mock-clock{font-family:var(--bd-cond);font-weight:700;letter-spacing:.08em;background:#000;color:#ff5147;border-left:6px solid var(--bd-red);border-radius:3px;padding:8px 16px}
+.mock-copy{color:#c7ccd4}
+.mock-progress{background:#333a43;border-radius:2px}
+.mock-progress i{background:var(--bd-red);border-radius:2px;transition:width .6s ease}
+.mock-note{color:var(--bd-muted)}
+.mock-q{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;color:#fff}
+.mock-points{background:#1e2228;border:none;border-left:6px solid var(--bd-red);border-radius:3px;color:#f2f4f6}
+.panel-dark .rate{background:#1e2228;color:#f2f4f6;border-color:#454c57}
+.panel-dark .rate small{color:var(--bd-muted)}
+.panel-dark .btn-ghost{background:transparent;border-color:#454c57;color:#f2f4f6}
+.mock-result b{color:#ff6b5e}
+
+/* --- question bank: white cue cards with red top strip --- */
+.cat-bar{background:var(--bd-card);border:none;border-top:4px solid var(--bd-red);border-radius:3px;color:var(--bd-card-ink)}
+.cat-bar b{font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.1em}
+.cat-bar .track{background:#e2e5e9;border-radius:2px}
+.cat-bar .track i{background:var(--bd-red);border-radius:2px;transition:width .7s ease}
+.bank-card{background:var(--bd-card);border:1px solid #d4d8de;border-left:5px solid #c9cfd6;border-radius:3px;color:var(--bd-card-ink);transition:transform .2s ease,border-color .2s}
+.bank-card:hover{transform:translateX(4px);border-color:#d4d8de;border-left-color:var(--bd-red);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.bank-card .meta{color:var(--bd-card-muted);font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.1em}
+.dot{background:#c9cfd6;border-radius:2px}
+.dot.again{background:var(--bd-red)}.dot.good{background:#d98a00}.dot.strong{background:#1c7c4d}
+
+/* --- add form / footer / toast --- */
+.form-msg{color:#8fe3b0}
+.danger-row{color:var(--bd-muted)}
+footer{color:var(--bd-muted)}
+footer strong{color:#fff;font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.1em}
+.toast{background:var(--bd-red);color:#fff;border-radius:3px;font-family:var(--bd-cond);text-transform:uppercase;letter-spacing:.1em;box-shadow:0 14px 30px rgba(0,0,0,.45);animation:none}
+:focus-visible{outline:3px solid var(--bd-red);outline-offset:2px}
